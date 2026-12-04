@@ -1,0 +1,14 @@
+Asude Guvener
+Background Paper Notes - Order-Aware Sequence Hypergraphs
+
+Deep Sets (Zaheer et al., 2017) explains permutation-invariant functions. If a model combines words with a mean or sum, changing their order does not change the result. This is why the standard set aggregator cannot distinguish sentences that contain the same words in different orders.
+
+Bai et al. (2021) describes hypergraph convolution and attention. A hyperedge connects several nodes, so information can move from word nodes to sentence hyperedges and back to the word nodes. The PyG implementation provides the set-based starting point for this project (Fey and Lenssen, 2019).
+
+There are different ways to keep sequence information. Vaswani et al. (2017) adds positional information before self-attention, where words can interact before their representations are combined. Kim (2014) shows how convolutional filters can learn features from neighboring words. I used this second idea for the ordered two-word window aggregator, without building a full Transformer.
+
+Seq-HyGAN (Saifuddin et al., 2023) treats sequences as hyperedges and extracted subsequences as nodes, then uses attention to learn which subsequences and sequences matter. It shows a different way to represent sequence structure in a hypergraph. In my project, the nodes are individual vocabulary words, and I keep occurrence positions explicitly instead.
+
+Finally, Warstadt et al. (2019) introduced CoLA, which labels English sentences by grammatical acceptability. It provides the task for comparing the set-based and ordered models. Together, these papers motivated my question: can changing only the aggregation method make word order useful in a sentence hypergraph?
+
+The BibTeX entries for these papers are in references.bib.
